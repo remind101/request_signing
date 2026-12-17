@@ -29,8 +29,7 @@ class SigningTest < Test
       { key_id: "hmac", algorithm: "hmac-sha1", headers: %w[date], result: %q[keyId="hmac",algorithm="hmac-sha1",headers="date",signature="h5g8YbV0ZgC2ZM/kpeS2UT0PIqg="] },
       { key_id: "hmac", algorithm: "hmac-sha256", headers: %w[date], result: %q[keyId="hmac",algorithm="hmac-sha256",headers="date",signature="id0KmonZJTY53n+fk27Q5CtroeQ5UyRY/tbotiuhob4="] },
       { key_id: "hmac", algorithm: "hmac-sha512", headers: %w[date], result: %q[keyId="hmac",algorithm="hmac-sha512",headers="date",signature="LDIsoWYa5SxIXgXDVksyzA8GbkRjtje7wLamPJf1iYcJAdLsnDSxpgzzxsqj2weKCNk5hyFr4aO90SMCG8xnpA=="] },
-    ].each do |example|
-      key_id, algorithm, headers, result = example.values_at(:key_id, :algorithm, :headers, :result)
+    ].each do |key_id:, algorithm:, headers:, result:|
       signature = @signer.create_signature!(@sample_request, key_id: key_id, algorithm: algorithm, headers: headers).to_s
       assert_equal result, signature, algorithm
     end
